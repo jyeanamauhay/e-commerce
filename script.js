@@ -1,657 +1,126 @@
-﻿        // Extensive product data - 30 products per category (8 categories = 240 products)
-        const products = [
-            // Ornaments Category (30 products)
-            { id: 1, name: "Glass Ball Ornament Set", price: 24.99, category: "ornaments", rating: 5, image: "https://crateandbarrel.com.ph/cdn/shop/products/EtchedGlassBallOrnClearSSF22_799x799.jpg?v=1690353292" },
-            { id: 2, name: "Personalized Family Ornament", price: 19.99, category: "ornaments", rating: 5, image: "https://crateandbarrel.com.ph/cdn/shop/files/MarbleDippedOnionSSF23_645x645.jpg?v=1700114780" },
-            { id: 3, name: "Santa Claus Ornament", price: 12.99, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/products/WoodBallWTasselOrnmntsFSSF21_16b4ce16-7eaf-4671-a8b6-83b5201615b2_799x799.jpg?v=1639395105" },
-            { id: 4, name: "Snowflake Crystal Ornament", price: 16.99, category: "ornaments", rating: 5, image: "https://crateandbarrel.com.ph/cdn/shop/files/SilverEtchedStarBallSSF24_799x799.jpg?v=1761530652" },
-            { id: 5, name: "Reindeer Ornament Set", price: 29.99, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/files/MiniReindeerSnowglobeSSF24_799x799.jpg?v=1761531275" },
-            { id: 6, name: "Angels Collection Ornaments", price: 34.99, category: "ornaments", rating: 5, image: "https://crateandbarrel.com.ph/cdn/shop/files/BrassAngelSSF23_1024x1024.jpg?v=1723716726" },
-            { id: 7, name: "Hand-painted Wooden Ornaments", price: 22.99, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/products/HatTopperBallOrnS2SSF20_799x799.jpg?v=1723723537" },
-            { id: 8, name: "Vintage Glass Ornament Set", price: 39.99, category: "ornaments", rating: 5, image: "https://crateandbarrel.com.ph/cdn/shop/products/EtchedGlassBallOrnGreenSSF22_799x799.jpg?v=1690353291" },
-            { id: 9, name: "Nutcracker Ornament", price: 14.99, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/products/BeadedGlitterPineconeGrpFSSF20_a2af2c71-9f5f-45d7-80d2-f394de0c24f3_799x799.jpg?v=1696320380" },
-            { id: 10, name: "Glitter Star Ornament Set", price: 18.99, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/products/TinselStarOrnamentRedSSF22_799x799.jpg?v=1690353296" },
-            { id: 11, name: "Woodland Pine Ornament", price: 15.99, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/files/AllAcrsAfricaRdGrnTrBallSSF24_799x799.jpg?v=1761531313" },
-            { id: 12, name: "Glass Icicle Ornament Set", price: 17.99, category: "ornaments", rating: 5, image: "https://crateandbarrel.com.ph/cdn/shop/files/AllAcrsAfricaRedTierBallSSF24_799x799.jpg?v=1761531314" },
-            { id: 13, name: "Frosted Pinecone Ornament", price: 13.49, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/products/GlassStarOrnamentMirrorSSF22_799x799.jpg?v=1690353985" },
-            { id: 14, name: "Red Velvet Ribbon Ornament", price: 11.99, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/products/RedGreenGlitterDotBallOrnSSF22_799x799.jpg?v=1690353895" },
-            { id: 15, name: "Golden Bell Ornament", price: 16.49, category: "ornaments", rating: 5, image: "https://crateandbarrel.com.ph/cdn/shop/products/BeadedSilverBallOrnamentSSF22_799x799.jpg?v=1690353892" },
-            { id: 16, name: "Candy Cane Ornament Set", price: 14.49, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/files/LemonGlassFruitSSF24_799x799.jpg?v=1761531240" },
-            { id: 17, name: "Crystal Drop Ornament", price: 18.99, category: "ornaments", rating: 5, image: "https://crateandbarrel.com.ph/cdn/shop/products/EtchedGlassBallOrnRedSSF22_799x799.jpg?v=1690353291" },
-            { id: 18, name: "Plaid Heart Ornament", price: 12.49, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/files/BronzePineconeSSF23_916x916.jpg?v=1725864009" },
-            { id: 19, name: "Beaded Snowflake Ornament", price: 19.99, category: "ornaments", rating: 5, image: "https://crateandbarrel.com.ph/cdn/shop/files/ScandiHrtgReindeerOrnamentSSF23_645x645.jpg?v=1729319885" },
-            { id: 20, name: "Twinkling Star Ornament", price: 21.49, category: "ornaments", rating: 5, image: "https://crateandbarrel.com.ph/cdn/shop/files/WinterSceneOrnamentSSF24_f660d2e5-5c4a-4e52-b652-19cc0badd6ce_799x800.jpg?v=1726760813" },
-            { id: 21, name: "Snowberry Wreath Ornament", price: 15.49, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/files/BellWreathOrnamentSSF23_1024x1024.jpg?v=1723716270" },
-            { id: 22, name: "Silver Bell Cluster Ornament", price: 16.99, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/products/ReindeerOrnamentsFSSF21_799x799.jpg?v=1723723842" },
-            { id: 23, name: "Tartan Globe Ornament", price: 17.49, category: "ornaments", rating: 5, image: "https://crateandbarrel.com.ph/cdn/shop/files/GlassMushroomSSF24_799x799.jpg?v=1756857821" },
-            { id: 24, name: "Iridescent Dome Ornament", price: 18.49, category: "ornaments", rating: 5, image: "https://crateandbarrel.com.ph/cdn/shop/files/BoiledWoolOrnHolidaySlothSSF22_799x799.jpg?v=1756858371" },
-            { id: 25, name: "Mini Wreath Ornament", price: 11.99, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/files/CB_H24_WD_11_201_Vert_027_HERO_916x916.jpg?v=1726302378" },
-            { id: 26, name: "Pearl Drop Ornament", price: 13.99, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/files/GoldBowOrnamentSSF24_799x799.jpg?v=1756858161" },
-            { id: 27, name: "Golden Leaf Ornament", price: 15.99, category: "ornaments", rating: 5, image: "https://crateandbarrel.com.ph/cdn/shop/products/NutcrackerOrnamentSlvSSF22_799x799.jpg?v=1690353295" },
-            { id: 29, name: "Glass Teardrop Ornament", price: 19.49, category: "ornaments", rating: 5, image: "https://crateandbarrel.com.ph/cdn/shop/products/HolidayReindeerOrnamentSSF22_799x799.jpg?v=1690353298" },
-            { id: 30, name: "Nordic Knit Ornament", price: 14.49, category: "ornaments", rating: 4, image: "https://crateandbarrel.com.ph/cdn/shop/files/WoodenIceSkatesSSF24_799x799.jpg?v=1761530688" },
-            // Lights
-            { id: 31, name: "Warm White String Lights", price: 24.99, category: "lights", rating: 5, image: "https://www.ikea.com/ph/en/images/products/solvinden-led-string-light-with-12-lights-outdoor-battery-operated-orange__1341620_pe948846_s5.jpg?f=xxs" },
-            { id: 32, name: "Twinkle Fairy Lights", price: 19.99, category: "lights", rating: 4, image: "http://ikea.com/ph/en/images/products/solvinden-led-solar-powered-pendant-lamp-outdoor-oval-light-blue__1019639_pe831475_s5.jpg?f=xxs" },
-            { id: 33, name: "Icicle Roof Lights", price: 29.99, category: "lights", rating: 4, image: "https://www.ikea.com/ph/en/images/products/praktspirea-4-piece-led-decorative-lighting-set-with-charging-tray__1122601_pe874635_s5.jpg?f=xxs" },
-            { id: 34, name: "LED Curtain Lights", price: 27.49, category: "lights", rating: 5, image: "https://www.ikea.com/ph/en/images/products/getkal-led-lighting-chain-adjustable-color-battery-operated-outdoor__1457582_pe992740_s5.jpg?f=xxs" },
-            { id: 35, name: "Color Changing Light Set", price: 32.99, category: "lights", rating: 5, image: "https://www.ikea.com/ph/en/images/products/solvinden-led-solar-powered-pendant-lamp-outdoor-globe-red-stripe__1019648_pe831481_s5.jpg?f=xxs" },
-            { id: 36, name: "Battery Operated Lanterns", price: 21.49, category: "lights", rating: 4, image: "https://www.ikea.com/ph/en/images/products/solvinden-led-string-light-with-12-lights-battery-operated-outdoor-multicolor__1344542_pe949903_s5.jpg?f=xxs" },
-            { id: 37, name: "Outdoor Net Lights", price: 26.99, category: "lights", rating: 4, image: "https://www.ikea.com/ph/en/images/products/vappeby-bluetooth-speaker-lamp-outdoor-blue__1069057_pe853723_s5.jpg?f=xxs" },
-            { id: 38, name: "Snowflake Projector Light", price: 34.99, category: "lights", rating: 5, image: "https://www.ikea.com/ph/en/images/products/solvinden-led-solar-powered-pendant-lamp-outdoor-globe-light-blue__1019650_pe831482_s5.jpg?f=xxs" },
-            { id: 39, name: "Tree Clip-On Candles", price: 22.99, category: "lights", rating: 4, image: "https://www.ikea.com/ph/en/images/products/solarvet-led-string-light-with-24-lights-outdoor-solar-powered-ball-white__0884092_pe711612_s5.jpg?f=xxs" },
-            { id: 40, name: "Vintage Bulb Light Set", price: 28.49, category: "lights", rating: 5, image: "https://www.ikea.com/ph/en/images/products/akterport-led-string-light-with-40-lights-battery-operated-mini-pompon-white-gray__0957903_pe805148_s5.jpg?f=xxs" },
-            // Trees
-            { id: 41, name: "Classic Pine Tree 6ft", price: 149.99, category: "trees", rating: 5, image: "https://flowerstoryph.com/cdn/shop/products/image_652b3f41-24de-4f58-806f-4e3bd3cabaea_740x.jpg?v=1637318543" },
-            { id: 42, name: "Flocked Alpine Tree 7ft", price: 189.99, category: "trees", rating: 5, image: "https://flowerstoryph.com/cdn/shop/products/image_d906caa4-f17b-4be1-93a5-4d21c6819e42_1024x1024@2x.jpg?v=1637318546" },
-            { id: 43, name: "Slim Spruce Tree 6ft", price: 139.99, category: "trees", rating: 4, image: "https://flowerstoryph.com/cdn/shop/products/image_e942fec3-4a36-4aba-a120-051abdb1ffbe_1024x1024@2x.jpg?v=1637318548" },
-            { id: 44, name: "Pre-Lit Fir Tree 7.5ft", price: 229.99, category: "trees", rating: 5, image: "https://flowerstoryph.com/cdn/shop/products/image_91e0e136-e6c0-4709-98af-aebc778a8d97_1024x1024@2x.jpg?v=1637318549" },
-            { id: 45, name: "Tabletop Mini Tree", price: 39.99, category: "trees", rating: 4, image: "https://flowerstoryph.com/cdn/shop/products/image_adb041ec-b07a-421a-967e-4e573fedd8c2_1024x1024@2x.jpg?v=16373185500" },
-            { id: 46, name: "Snowy Cedar Tree 5ft", price: 119.99, category: "trees", rating: 4, image: "https://flowerstoryph.com/cdn/shop/products/image_9da04c63-47db-4fe8-b7c6-db3132a29ab0_1024x1024@2x.jpg?v=1637318551" },
-            { id: 47, name: "Fiber Optic Tree 6ft", price: 159.99, category: "trees", rating: 4, image: "https://flowerstoryph.com/cdn/shop/products/image_f7beb410-ec6b-4a7e-ae82-1d1f81a91bd8_1024x1024@2x.jpg?v=1637318557" },
-            { id: 48, name: "Rustic Burlap Tree 4ft", price: 69.99, category: "trees", rating: 4, image: "https://flowerstoryph.com/cdn/shop/products/image_0f841d51-c6db-4f51-99fb-b275bb361809_1024x1024@2x.jpg?v=1637318557" },
-            { id: 49, name: "Grand Norway Spruce 9ft", price: 319.99, category: "trees", rating: 5, image: "https://flowerstoryph.com/cdn/shop/products/image_652b3f41-24de-4f58-806f-4e3bd3cabaea_1024x1024@2x.jpg?v=1637318543" },
-            { id: 50, name: "LED Birch Tree 6ft", price: 129.99, category: "trees", rating: 4, image: "https://flowerstoryph.com/cdn/shop/products/image_8d440a4d-4a4c-4a28-98b4-ba55461489f4_1024x1024@2x.jpg?v=1637318553" },
-            // Wreaths
-            { id: 51, name: "Evergreen Pine Wreath", price: 44.99, category: "wreaths", rating: 5, image: "https://i.etsystatic.com/56819737/r/il/f6876d/7434598388/il_600x600.7434598388_lt8z.jpg" },
-            { id: 52, name: "Eucalyptus Berry Wreath", price: 49.99, category: "wreaths", rating: 4, image: "https://i.etsystatic.com/61003585/r/il/807066/7433401449/il_600x600.7433401449_gm2q.jpg" },
-            { id: 53, name: "Frosted Magnolia Wreath", price: 54.99, category: "wreaths", rating: 5, image: "https://i.etsystatic.com/57103270/c/758/758/144/257/il/83c770/7377551145/il_600x600.7377551145_4l76.jpg" },
-            { id: 54, name: "Cranberry Pinecone Wreath", price: 42.99, category: "wreaths", rating: 4, image: "https://i.etsystatic.com/56325795/c/986/986/270/210/il/07963d/7280165387/il_600x600.7280165387_9xv3.jpg" },
-            { id: 55, name: "Rustic Burlap Wreath", price: 39.99, category: "wreaths", rating: 4, image: "https://i.etsystatic.com/61073006/r/il/6f5923/7193882463/il_600x600.7193882463_2soz.jpg" },
-            { id: 56, name: "Snowy Cedar Wreath", price: 46.99, category: "wreaths", rating: 4, image: "https://i.etsystatic.com/60835471/c/1550/1550/224/224/il/6acee9/7100308179/il_600x600.7100308179_l14k.jpg" },
-            { id: 57, name: "White Berry Wreath", price: 48.99, category: "wreaths", rating: 4, image: "https://i.etsystatic.com/57103270/c/930/930/29/2/il/10d73f/7452048494/il_600x600.7452048494_23ai.jpg" },
-            { id: 58, name: "Peppermint Swirl Wreath", price: 45.49, category: "wreaths", rating: 4, image: "https://i.etsystatic.com/62330947/r/il/08ab86/7467261719/il_600x600.7467261719_7sfw.jpg" },
-            { id: 59, name: "Golden Leaf Wreath", price: 52.49, category: "wreaths", rating: 5, image: "https://i.etsystatic.com/61003585/r/il/87adc3/7447059449/il_600x600.7447059449_r7fc.jpg" },
-            { id: 60, name: "Minimal Pine Wreath", price: 34.99, category: "wreaths", rating: 4, image: "https://i.etsystatic.com/61003585/r/il/807066/7433401449/il_600x600.7433401449_gm2q.jpg" },
-            // ... (additional products for all categories)
-        ];
+/* Christmas Decor Store: hash-routed shop. Cart, saved items and orders live in localStorage. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const peso = n => '₱' + n.toLocaleString('en-PH');
+const safe = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem('cd_' + k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem('cd_' + k, JSON.stringify(v)); } catch {} };
 
-        const fallbackImage = "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80";
+/* image name, title, price, category, description, optional old price */
+const products = [
+  ['capiz-stars', 'Capiz Star Lanterns', 1290, 'lights', 'Three warm-lit stars in the spirit of the Filipino parol.'],
+  ['cranberry-baubles', 'Cranberry Glass Baubles', 349, 'ornaments', 'A pair of deep red baubles with a soft shine.', 449],
+  ['pine-bell-wreath', 'Pine and Bell Wreath', 1150, 'wreaths', 'Long pine needles, cones and one brass bell.'],
+  ['potted-spruce', 'Little Potted Spruce', 890, 'trees', 'A small tree for desks, condos and bedside tables.'],
+  ['gilded-baubles', 'Gilded Bauble Set', 499, 'ornaments', 'Glitter, satin and pearl finishes in warm gold.'],
+  ['edison-string', 'Edison Bulb String', 950, 'lights', 'Amber filament bulbs for a porch or garden.', 1190],
+  ['berry-wreath', 'Mixed Berry Wreath', 1390, 'wreaths', 'Clusters of berries on grey-green leaves.'],
+  ['house-globe', 'Little House Globe', 420, 'ornaments', 'A tiny snowy house inside a clear glass ball.'],
+  ['dressed-tree', 'Classic Dressed Tree, 6 ft', 5490, 'trees', 'Full branches, warm lights and red ornaments included.', 6490],
+  ['snowman', 'Red Scarf Snowman', 390, 'ornaments', 'A cheerful tabletop snowman with a proper hat.'],
+  ['colour-globes', 'Colour Globe Lights', 590, 'lights', 'Round frosted bulbs in bright party colours.'],
+  ['winterberry-wreath', 'Winterberry Wreath', 1250, 'wreaths', 'Mixed greenery, pine cones and small red berries.', 1490],
+  ['red-stars', 'Red Star Pair', 279, 'ornaments', 'Two faceted stars that catch every light nearby.'],
+  ['wooden-trees', 'Wooden Tree Charms', 199, 'ornaments', 'Plain cut wood on twine. Lovely as gift tags too.'],
+  ['tiny-lantern', 'Tiny Lantern Lights', 690, 'lights', 'Miniature lanterns made to hang between branches.'],
+  ['heirloom-tree', 'Heirloom Tree, 7 ft', 6990, 'trees', 'A wide, colourful tree with a full set of ornaments.'],
+  ['champagne-baubles', 'Champagne Matte Baubles', 329, 'ornaments', 'Two large baubles in a quiet, warm metallic.'],
+  ['red-lantern', 'Red Metal Lantern', 780, 'lights', 'A candle lantern for the door or dining table.'],
+  ['frosted-wreath', 'Frosted Pine Wreath', 990, 'wreaths', 'Snow-dusted branches with natural cones.'],
+  ['swirl-bauble', 'Candy Swirl Bauble', 259, 'ornaments', 'Red glass with a glittered white ribbon.'],
+  ['nordic-bell', 'Bronze Scroll Bell', 310, 'ornaments', 'A sculpted bell with scrollwork and a bow.'],
+  ['snow-bulbs', 'Clear Globe String', 720, 'lights', 'Spaced clear bulbs with a gentle glow.', 850],
+  ['bauble-wreath', 'Bauble Wreath', 1190, 'wreaths', 'Packed with red, green and gold baubles.'],
+  ['teal-bauble', 'Frosted Teal Bauble', 239, 'ornaments', 'Textured teal for trees that skip red.'],
+  ['gold-tree', 'Grand Gold Tree, 9 ft', 12900, 'trees', 'Gold ornaments from base to top. Made for high ceilings.'],
+  ['tealights', 'Red Tealight Set', 180, 'lights', 'Ten unscented candles in clear cups.'],
+  ['jewel-baubles', 'Jewel Bauble Set', 459, 'ornaments', 'Satin red, orange, green and violet.'],
+  ['glitter-heart', 'Glitter Heart', 220, 'ornaments', 'A cut-out heart in pale champagne glitter.'],
+  ['advent-wreath', 'Advent Candle Wreath', 1090, 'wreaths', 'Four pillar candles, orange slices and gold trim.'],
+  ['glitter-bauble', 'Red Glitter Bauble', 210, 'ornaments', 'One big sparkling classic.'],
+  ['pillar-candles', 'Pillar Candle Set', 540, 'lights', 'Four red candles for the Noche Buena table.'],
+  ['violet-bauble', 'Violet Satin Bauble', 230, 'ornaments', 'Rich violet with a brushed finish.', 290]
+].map(([id, name, price, cat, text, was]) => ({ id, name, price, cat, text, was }));
+const get = id => products.find(p => p.id === id);
+let cart = load('cart', []).filter(l => get(l.id)), saved = load('saved', []), orders = load('orders', []), user = load('user', null), page = 1;
 
-        // Generate additional products to reach 30 per category
-        function generateAdditionalProducts() {
-            // No auto-generation; curated lists above
-        }
-        
-        // Call function to generate additional products
-        generateAdditionalProducts();
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2400); }
+const heart = '<svg viewBox="0 0 24 24"><path d="M12 20S3.500 15 3.500 9A4.600 4.600 0 0 1 12 6.600 4.600 4.600 0 0 1 20.500 9C20.500 15 12 20 12 20z"/></svg>';
+const cost = p => `<p class="price">${p.was ? `<del>${peso(p.was)}</del><span class="now">${peso(p.price)}</span>` : peso(p.price)}</p>`;
+const card = p => `<article class="card"><button class="im" data-quick="${p.id}" aria-label="View ${p.name}"><img src="assets/${p.id}.webp" alt="" loading="lazy" width="760" height="860"></button>${p.was ? '<span class="tag">Sale</span>' : ''}
+  <button class="heart" data-save="${p.id}" aria-pressed="${saved.includes(p.id)}" aria-label="Save ${p.name}">${heart}</button><div class="r"><div><h3>${p.name}</h3>${cost(p)}</div><button class="plus" data-add="${p.id}" aria-label="Add ${p.name} to cart">+</button></div></article>`;
 
-        // Add SALE flag to existing products (20% off) without duplicating items
-        function addSaleProducts() {
-            const saleCount = Math.min(20, products.length);
-            const selected = products.slice(0, saleCount);
+/* Christmas countdown */
+(() => { const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate()); let x = new Date(n.getFullYear(), 11, 25); if (t > x) x = new Date(n.getFullYear() + 1, 11, 25); const d = Math.round((x - t) / 864e5); $('#strip').textContent = d ? `${d} day${d > 1 ? 's' : ''} until Christmas. Free delivery from ₱1,500.` : 'Merry Christmas!'; })();
 
-            selected.forEach(product => {
-                if (product.onSale) return;
-                product.originalPrice = product.price;
-                product.price = parseFloat((product.price * 0.8).toFixed(2)); // 20% off
-                product.onSale = true;
-            });
-        }
-        
-        addSaleProducts();
+/* Pages */
+const cats = { all: 'Everything', ornaments: 'Ornaments', lights: 'Lights', trees: 'Trees', wreaths: 'Wreaths', sale: 'Sale', saved: 'Saved' };
+const views = {
+  home: () => `<section class="hero"><div><h1>Make the house feel like Christmas</h1><p>Star lanterns, glass baubles and wreaths to bring out every year.</p><a class="btn l" href="#/shop/all">Shop everything</a></div><div class="arch"><img src="assets/capiz-stars.webp" alt="Glowing capiz star lanterns"><img src="assets/cranberry-baubles.webp" alt="Two cranberry red baubles"></div></section>
+    <section class="sec"><div class="cats">${[['ornaments', 'swirl-bauble'], ['lights', 'edison-string'], ['trees', 'dressed-tree'], ['wreaths', 'berry-wreath']].map(([c, i]) => `<a href="#/shop/${c}"><span><img src="assets/${i}.webp" alt="" loading="lazy"></span>${cats[c]}</a>`).join('')}</div></section>
+    <section class="sec" style="padding-top:0"><div class="sh"><h2>Favourites this year</h2><a href="#/shop/all">See all ${products.length}</a></div><div class="grid">${products.slice(0, 8).map(card).join('')}</div></section>
+    <section class="feat"><img src="assets/hearth.webp" alt="Fireplace with stockings beside a lit tree" loading="lazy"><div><h2>Start with the lights</h2><p>Get the glow right first. Then add ornaments, biggest ones deep in the branches.</p><a class="btn l" href="#/shop/lights">Shop lights</a></div></section>`,
+  shop: c => `<section class="sec"><h1>${cats[c]}</h1><div class="tools">${Object.keys(cats).map(k => `<a href="#/shop/${k}" class="${k === c ? 'on' : ''}" ${k === c ? 'aria-current="page"' : ''}>${cats[k]}</a>`).join('')}<div class="end"><input id="q" type="search" placeholder="Search decor" aria-label="Search decor"><select id="sort" aria-label="Sort"><option value="">Featured</option><option value="low">Price, low first</option><option value="high">Price, high first</option><option value="az">Name, A to Z</option></select></div></div><div class="grid" id="list" aria-live="polite"></div><div class="pages" id="pages"></div></section>`,
+  about: () => `<section class="sec two"><div><h1>For people who start in September</h1><p>Christmas Decor Store is for homes that put the tree up early and leave it up late.</p><p>The shop is small on purpose: thirty-two pieces that look good together, from a ₱180 set of tealights to a nine foot tree.</p><p>It is a portfolio project, so feel free to fill the cart and check out. You will not be charged.</p><p><a class="btn" href="#/shop/all">Shop everything</a></p></div><img src="assets/hearth.webp" alt="Fireplace with stockings beside a lit tree"></section>`,
+  help: () => `<section class="sec narrow"><h1>Shipping and returns</h1><br>${[['How much is delivery?', 'Delivery is ₱120. It is free when your order reaches ₱1,500.'], ['When will it arrive?', 'Allow two to four days in Metro Manila and Calabarzon, and up to seven days elsewhere.'], ['Can I return something?', 'Yes, within 14 days if it is unused and in its box. Candles cannot be returned once lit.'], ['What if glass arrives broken?', 'Send a photo within three days and we will replace it.'], ['What happens to my data?', 'This is a demo. Your cart, name and orders are saved only in this browser. You can clear them from the account page.']].map(([a, b]) => `<details><summary>${a}</summary><p>${b}</p></details>`).join('')}</section>`,
+  contact: () => `<section class="sec two"><div><h1>Say hello</h1><p>Ask about an order, a size, or how many lights your tree needs. A good rule is 100 bulbs for every foot of tree.</p></div><form class="f" data-form="contact" novalidate><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Message<textarea name="text" rows="5" required></textarea></label><button class="btn">Send message</button></form></section>`,
+  account: () => user ? `<section class="sec narrow"><h1>Hello, ${safe(user.name.split(' ')[0])}</h1><p style="margin:16px 0 30px">${safe(user.email)}</p><h2>Your orders</h2>${orders.length ? orders.map(o => `<div class="order"><div class="sum" style="margin:0"><div><b>${o.no}</b><b>${peso(o.total)}</b></div></div><p>${new Date(o.at).toLocaleDateString('en-PH', { dateStyle: 'long' })}</p><p>${o.items.map(i => `${i.qty} × ${get(i.id)?.name ?? 'Item'}`).join(', ')}</p><button class="rm" data-again="${o.no}">Order again</button></div>`).join('') : '<p style="margin-top:14px">No orders yet.</p>'}<p style="margin-top:36px"><button class="rm" data-out>Sign out and clear my data</button></p></section>`
+    : `<section class="sec narrow"><h1>Your account</h1><p style="margin-top:16px">Save your details for faster checkout. This demo has no passwords, and everything stays in this browser.</p><form class="f" data-form="account" novalidate><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><button class="btn">Continue</button></form></section>`,
+  checkout: () => cart.length ? `<section class="sec two"><form class="f" data-form="order" novalidate><h1>Checkout</h1><label>Name<input name="name" autocomplete="name" value="${safe(user?.name ?? '')}" required></label><label>Email<input name="email" type="email" autocomplete="email" value="${safe(user?.email ?? '')}" required></label><label>Mobile number<input name="phone" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required></label><label>Delivery address<textarea name="address" rows="3" autocomplete="street-address" required></textarea></label><label>Pay on delivery with<select name="pay"><option>Cash</option><option>GCash</option><option>Maya</option></select></label><button class="btn full">Place order</button></form>
+    <aside class="box"><h3>Your order</h3>${cart.map(l => `<div class="line"><img src="assets/${l.id}.webp" alt=""><div>${get(l.id).name}<br>Quantity ${l.qty}</div><b>${peso(get(l.id).price * l.qty)}</b></div>`).join('')}${totals()}</aside></section>` : `<section class="sec narrow"><h1>Your cart is empty</h1><br><a class="btn" href="#/shop/all">Shop everything</a></section>`,
+  thanks: () => orders[0] ? `<section class="sec narrow"><h1>Thank you, ${safe(orders[0].name)}</h1><p style="margin:20px 0 30px;font-size:1.15rem">Order ${orders[0].no} is in. The total is ${peso(orders[0].total)}, to be paid on delivery with ${safe(orders[0].pay)}. As this is a demo, nothing will ship.</p><a class="btn" href="#/account">See my orders</a></section>` : views.home()
+};
+function route(focus) {
+  const [p, c] = location.hash.replace(/^#\/?/, '').split('/'), name = Object.hasOwn(views, p) ? p : 'home', cat = Object.hasOwn(cats, c) ? c : 'all';
+  page = 1; $('#view').innerHTML = views[name](cat);
+  if (name === 'shop') { $('#q').oninput = $('#sort').onchange = () => { page = 1; list(cat); }; list(cat); }
+  $$('#nav a').forEach(a => a.classList.toggle('on', a.hash === location.hash)); menu(false);
+  document.title = (name === 'home' ? '' : (name === 'shop' ? cats[cat] : $('#view h1').textContent) + ' | ') + 'Christmas Decor Store';
+  if (focus) { scrollTo(0, 0); $('#view').focus({ preventScroll: true }); }
+}
+function list(c) {
+  const q = $('#q').value.trim().toLowerCase(), s = $('#sort').value, per = 12;
+  let l = products.filter(p => (c === 'all' || p.cat === c || (c === 'sale' && p.was) || (c === 'saved' && saved.includes(p.id))) && (p.name + p.text + p.cat).toLowerCase().includes(q));
+  if (s) l.sort((a, b) => s === 'low' ? a.price - b.price : s === 'high' ? b.price - a.price : a.name.localeCompare(b.name));
+  const n = Math.ceil(l.length / per); page = Math.max(1, Math.min(page, n));
+  $('#list').innerHTML = l.slice((page - 1) * per, page * per).map(card).join('') || `<p class="none">${c === 'saved' && !q ? 'Nothing saved yet. Tap a heart to keep something here.' : 'No matches. Try a shorter word.'}</p>`;
+  $('#pages').innerHTML = n > 1 ? Array.from({ length: n }, (_, i) => `<button data-page="${i + 1}" aria-label="Page ${i + 1}" ${i + 1 === page ? 'aria-current="page"' : ''}>${i + 1}</button>`).join('') : '';
+  list.c = c;
+}
 
-        // Navigation-linked auto-generation removed to keep only curated products
-        function addNavigationProducts() {
-            return;
-        }
+/* Cart */
+const sub = () => cart.reduce((s, l) => s + get(l.id).price * l.qty, 0), fee = () => sub() >= 1500 ? 0 : 120;
+const totals = () => `<div class="sum"><div><span>Subtotal</span><span>${peso(sub())}</span></div><div><span>Delivery</span><span>${fee() ? peso(fee()) : 'Free'}</span></div><div class="t"><span>Total</span><span>${peso(sub() + fee())}</span></div></div>`;
+function sync() { save('cart', cart); const n = cart.reduce((s, l) => s + l.qty, 0); $('#count').textContent = n; $('#count').hidden = !n; $('#cartBtn').setAttribute('aria-label', `Cart, ${n} item${n === 1 ? '' : 's'}`); }
+function add(id, n = 1) { const l = cart.find(x => x.id === id); l ? l.qty = Math.min(20, l.qty + n) : cart.push({ id, qty: n }); sync(); }
+function drawCart() {
+  $('#cart').innerHTML = `<button class="x" data-x aria-label="Close">&times;</button><h2>Your cart</h2>` + (cart.length ? `<div class="ship">${fee() ? `${peso(1500 - sub())} away from free delivery` : 'You have free delivery'}<i style="--w:${Math.min(100, sub() / 15)}%"></i></div>` + cart.map(l => { const p = get(l.id); return `<div class="line"><img src="assets/${p.id}.webp" alt=""><div><h3>${p.name}</h3><div class="qty"><button data-q="${p.id}" data-d="-1" aria-label="One less">−</button><b>${l.qty}</b><button data-q="${p.id}" data-d="1" aria-label="One more">+</button></div></div><div><b>${peso(p.price * l.qty)}</b><br><button class="rm" data-q="${p.id}" data-d="0">Remove</button></div></div>`; }).join('') + totals() + `<a class="btn full" href="#/checkout" data-x>Check out</a>` : `<p>Nothing here yet.</p><br><a class="btn full" href="#/shop/all" data-x>Shop everything</a>`);
+}
+$('#cartBtn').onclick = () => { drawCart(); $('#cart').showModal(); };
 
-        // No-op call to preserve flow without adding products
-        addNavigationProducts();
+document.addEventListener('click', e => {
+  const t = k => e.target.closest(`[data-${k}]`); let b;
+  if (b = t('add')) { add(b.dataset.add); toast(get(b.dataset.add).name + ' added to cart'); $('#quick').close(); }
+  if (b = t('quick')) { const p = get(b.dataset.quick); $('#quick').innerHTML = `<button class="x" data-x aria-label="Close">&times;</button><img src="assets/${p.id}.webp" alt="${p.name}"><div><h2>${p.name}</h2><p>${p.text}</p>${cost(p)}<button class="btn" data-add="${p.id}">Add to cart</button></div>`; $('#quick').showModal(); }
+  if (b = t('save')) { const id = b.dataset.save; saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id]; save('saved', saved); $$(`[data-save="${id}"]`).forEach(x => x.setAttribute('aria-pressed', saved.includes(id))); toast(saved.includes(id) ? 'Saved' : 'Removed from saved'); if ($('#list') && list.c === 'saved') list('saved'); }
+  if (b = t('q')) { const l = cart.find(x => x.id === b.dataset.q), d = +b.dataset.d; l.qty = d ? Math.min(20, l.qty + d) : 0; cart = cart.filter(x => x.qty > 0); sync(); drawCart(); if (location.hash === '#/checkout') route(); }
+  if (b = t('page')) { page = +b.dataset.page; list(list.c); scrollTo({ top: 0, behavior: 'smooth' }); }
+  if (b = t('again')) { orders.find(o => o.no === b.dataset.again).items.filter(i => get(i.id)).forEach(i => add(i.id, i.qty)); toast('Added to cart'); }
+  if (t('out')) { user = null; orders = []; cart = []; saved = []; save('user', null); save('orders', []); save('saved', []); sync(); route(true); toast('Your data was cleared'); }
+  if (t('x')) e.target.closest('dialog').close(); else if (e.target.matches('dialog')) e.target.close();
+});
 
-        // Cart data
-        let cart = [];
-        let currentPage = 1;
-        const productsPerPage = 12;
-        let currentCategory = 'all';
-
-        // DOM Elements
-        const pageLinks = document.querySelectorAll('[data-page]:not(.page-link)');
-        const pageContents = document.querySelectorAll('.page-content');
-        const cartIcon = document.getElementById('cartIcon');
-        const cartSidebar = document.getElementById('cartSidebar');
-        const closeCart = document.getElementById('closeCart');
-        const overlay = document.getElementById('overlay');
-        const cartItemsContainer = document.getElementById('cartItems');
-        const cartCount = document.getElementById('cartCount');
-        const cartTotal = document.getElementById('cartTotal');
-        const checkoutBtn = document.getElementById('checkoutBtn');
-        const userIcon = document.getElementById('userIcon');
-        const featuredProductsContainer = document.getElementById('featured-products');
-        const shopProductsContainer = document.getElementById('shop-products');
-        const categoryBtns = document.querySelectorAll('.category-btn');
-        const pagination = document.getElementById('pagination');
-        const newsletterForm = document.getElementById('newsletterForm');
-        const authForm = document.getElementById('auth-form');
-        const toggleAuth = document.getElementById('toggleAuth');
-        const authTitle = document.getElementById('auth-title');
-        // Initialize the app
-        document.addEventListener('DOMContentLoaded', function() {
-            // Load featured products (random selection)
-            loadFeaturedProducts();
-            
-            // Load shop products with pagination
-            loadShopProducts();
-            
-            // Set up event listeners
-            setupEventListeners();
-            
-            // Update cart count
-            updateCartCount();
-
-            // Ensure cart display starts at zero when empty
-            updateCartDisplay();
-        });
-
-        // Load featured products (12 random products)
-        function loadFeaturedProducts() {
-            featuredProductsContainer.innerHTML = '';
-            
-            // Get 12 random products (with some sale items)
-            const saleProducts = products.filter(p => p.onSale);
-            const regularProducts = products.filter(p => !p.onSale);
-            const shuffledSale = [...saleProducts].sort(() => 0.5 - Math.random()).slice(0, 4);
-            const shuffledRegular = [...regularProducts].sort(() => 0.5 - Math.random()).slice(0, 8);
-            const featuredProducts = [...shuffledSale, ...shuffledRegular].sort(() => 0.5 - Math.random());
-            
-            featuredProducts.forEach(product => {
-                const productCard = createProductCard(product, null);
-                featuredProductsContainer.appendChild(productCard);
-            });
-        }
-
-        // Load shop products with current filter and pagination
-        function loadShopProducts() {
-            shopProductsContainer.innerHTML = '';
-            
-            // Filter products by category
-            let filteredProducts = products;
-            if (currentCategory === 'sale') {
-                filteredProducts = products.filter(product => product.onSale);
-            } else if (currentCategory !== 'all') {
-                filteredProducts = products.filter(product => product.category === currentCategory);
-            }
-            
-            // Sort filtered products by name then id for stable ordering
-            filteredProducts = [...filteredProducts].sort((a, b) => {
-                const nameA = a.name.toLowerCase();
-                const nameB = b.name.toLowerCase();
-                if (nameA < nameB) return -1;
-                if (nameA > nameB) return 1;
-                return a.id - b.id;
-            });
-
-            // Calculate pagination
-            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
-            const startIndex = (currentPage - 1) * productsPerPage;
-            const endIndex = startIndex + productsPerPage;
-            const pageProducts = filteredProducts.slice(startIndex, endIndex);
-            
-            // Display products
-            pageProducts.forEach((product, idx) => {
-                const displayNumber = startIndex + idx + 1;
-                const productCard = createProductCard(product, displayNumber);
-                shopProductsContainer.appendChild(productCard);
-            });
-            
-            // Update pagination
-            updatePagination(totalPages);
-        }
-
-        // Create product card HTML
-        function createProductCard(product, displayNumber) {
-            const col = document.createElement('div');
-            col.className = 'col-md-6 col-lg-4 col-xl-3';
-            
-            // Create rating stars
-            let stars = '';
-            for (let i = 1; i <= 5; i++) {
-                if (i <= product.rating) {
-                    stars += '<i class="bi bi-star-fill"></i>';
-                } else {
-                    stars += '<i class="bi bi-star"></i>';
-                }
-            }
-            
-            // Check if product is on sale
-            const saleBadge = product.onSale ? '<div class="sale-badge">SALE</div>' : '';
-            const originalPrice = product.originalPrice ? `<del class="text-muted small">&#8369;${product.originalPrice.toFixed(2)}</del> ` : '';
-            
-            const numberBadge = typeof displayNumber === 'number'
-                ? `<div class="number-badge">#${displayNumber}</div>`
-                : '';
-
-            col.innerHTML = `
-                <div class="product-card">
-                    <div class="position-relative">
-                        ${saleBadge}
-                        ${numberBadge}
-                        <div class="category-badge">${product.category}</div>
-                        <div class="product-image">
-                            <img src="${product.image}" alt="${product.name}" class="img-fluid">
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">${product.name}</h3>
-                        <div class="product-rating">${stars}</div>
-                        <div class="product-price">${originalPrice}&#8369;${product.price.toFixed(2)}</div>
-                        <button class="btn btn-success w-100 add-to-cart" data-id="${product.id}">Add to Cart</button>
-                    </div>
-                </div>
-            `;
-            
-            return col;
-        }
-
-        // Update pagination
-        function updatePagination(totalPages) {
-            pagination.innerHTML = '';
-            
-            // Previous button
-            const prevLi = document.createElement('li');
-            prevLi.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
-            prevLi.innerHTML = `<a class="page-link" href="#" data-page="${currentPage - 1}">Previous</a>`;
-            pagination.appendChild(prevLi);
-            
-            // Page numbers
-            for (let i = 1; i <= totalPages; i++) {
-                const li = document.createElement('li');
-                li.className = `page-item ${i === currentPage ? 'active' : ''}`;
-                li.innerHTML = `<a class="page-link" href="#" data-page="${i}">${i}</a>`;
-                pagination.appendChild(li);
-            }
-            
-            // Next button
-            const nextLi = document.createElement('li');
-            nextLi.className = `page-item ${currentPage === totalPages ? 'disabled' : ''}`;
-            nextLi.innerHTML = `<a class="page-link" href="#" data-page="${currentPage + 1}">Next</a>`;
-            pagination.appendChild(nextLi);
-        }
-
-        // Apply category filter and refresh products
-        function applyCategoryFilter(category) {
-            currentCategory = category || 'all';
-            currentPage = 1;
-
-            categoryBtns.forEach(b => {
-                b.classList.toggle('active', b.dataset.category === currentCategory);
-            });
-
-            loadShopProducts();
-        }
-
-        // Manage nav active state
-        function setActiveNav(selectedLink) {
-            pageLinks.forEach(link => {
-                if (link.classList.contains('nav-link')) {
-                    link.classList.remove('active');
-                }
-            });
-
-            if (selectedLink && selectedLink.classList.contains('nav-link')) {
-                selectedLink.classList.add('active');
-            }
-        }
-
-        // Collapse nav on mobile after navigation
-        function closeMobileMenus() {
-            const navbarCollapse = document.getElementById('mainNavbar');
-            if (navbarCollapse && navbarCollapse.classList.contains('show')) {
-                const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false });
-                bsCollapse.hide();
-            }
-        }
-
-        // Set up event listeners
-        function setupEventListeners() {
-            // Navigation links
-            pageLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    if (this.dataset.page) {
-                        e.preventDefault();
-
-                        if (this.dataset.page === 'shop' && this.dataset.category) {
-                            applyCategoryFilter(this.dataset.category);
-                        }
-
-                        showPage(this.dataset.page);
-                        setActiveNav(this);
-                        closeMobileMenus();
-                    }
-                });
-            });
-            
-            // Category filter buttons
-            categoryBtns.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    applyCategoryFilter(this.dataset.category);
-                });
-            });
-            
-            // Pagination event delegation
-            pagination.addEventListener('click', function(e) {
-                e.preventDefault();
-                if (e.target.tagName === 'A') {
-                    const page = parseInt(e.target.dataset.page);
-                    if (!isNaN(page)) {
-                        currentPage = page;
-                        loadShopProducts();
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }
-                }
-            });
-            
-            // Cart icon
-            cartIcon.addEventListener('click', function() {
-                cartSidebar.classList.add('active');
-                overlay.classList.add('active');
-                updateCartDisplay();
-            });
-            
-            // Close cart
-            closeCart.addEventListener('click', function() {
-                cartSidebar.classList.remove('active');
-                overlay.classList.remove('active');
-            });
-            
-            // Overlay click
-            overlay.addEventListener('click', function() {
-                cartSidebar.classList.remove('active');
-                overlay.classList.remove('active');
-            });
-            
-            // User icon (go to registration page)
-            userIcon.addEventListener('click', function() {
-                showPage('register');
-                
-                // Update active nav link
-                setActiveNav(null);
-                closeMobileMenus();
-            });
-            
-            // Checkout button
-            checkoutBtn.addEventListener('click', function() {
-                if (cart.length === 0) {
-                    showNotification('Your cart is empty!', 'danger');
-                    return;
-                }
-                
-                showNotification('Proceeding to checkout!', 'success');
-                cart = [];
-                updateCartCount();
-                updateCartDisplay();
-                cartSidebar.classList.remove('active');
-                overlay.classList.remove('active');
-            });
-            
-            // Newsletter form
-            newsletterForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const email = this.querySelector('input[type="email"]').value;
-                showNotification(`Thank you for subscribing with ${email}!`, 'success');
-                this.reset();
-            });
-            
-            // Auth form toggle
-            toggleAuth.addEventListener('click', function(e) {
-                e.preventDefault();
-                toggleAuthForm();
-            });
-            
-            // Auth form submission
-            if (authForm) {
-                authForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    handleAuthSubmit();
-                });
-            }
-            
-            // Event delegation for add to cart buttons
-            document.addEventListener('click', function(e) {
-                // Add to cart button
-                if (e.target.classList.contains('add-to-cart') || e.target.closest('.add-to-cart')) {
-                    const button = e.target.classList.contains('add-to-cart') ? e.target : e.target.closest('.add-to-cart');
-                    const productId = parseInt(button.dataset.id);
-                    addToCart(productId);
-                }
-                
-                // Remove item from cart
-                if (e.target.classList.contains('remove-item') || e.target.closest('.remove-item')) {
-                    const button = e.target.classList.contains('remove-item') ? e.target : e.target.closest('.remove-item');
-                    const productId = parseInt(button.dataset.id);
-                    removeFromCart(productId);
-                }
-                
-                // Collection cards
-                if (e.target.closest('.collection-card')) {
-                    const card = e.target.closest('.collection-card');
-                    const title = card.querySelector('h3').textContent;
-                    
-                    if (title === 'Christmas Decors') {
-                        showPage('shop');
-                        // Set Christmas category filter
-                        categoryBtns.forEach(b => b.classList.remove('active'));
-                        document.querySelector('[data-category="ornaments"]').classList.add('active');
-                        currentCategory = 'ornaments';
-                        currentPage = 1;
-                        loadShopProducts();
-                    }
-                }
-            });
-
-        }
-
-        // Show specific page
-        function showPage(page) {
-            // Hide all pages
-            pageContents.forEach(content => {
-                content.classList.remove('active');
-            });
-            
-            // Show selected page
-            document.getElementById(`${page}-page`).classList.add('active');
-            
-            // Scroll to top
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            
-            // Show hero on home page
-            const hero = document.getElementById('home-hero');
-            if (page === 'home') {
-                hero.style.display = 'block';
-            } else {
-                hero.style.display = 'none';
-            }
-        }
-
-        // Toggle auth form between login and registration
-        function toggleAuthForm() {
-            if (authTitle.textContent === 'Create Account') {
-                // Switch to login
-                authTitle.textContent = 'Login to Your Account';
-                authForm.innerHTML = `
-                    <div class="mb-3">
-                        <label for="loginEmail" class="form-label">Email Address</label>
-                        <input type="email" class="form-control" id="loginEmail" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="loginPassword" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="loginPassword" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">Login</button>
-                `;
-                toggleAuth.textContent = 'Create an account';
-            } else {
-                // Switch to registration
-                authTitle.textContent = 'Create Account';
-                authForm.innerHTML = `
-                    <div class="mb-3">
-                        <label for="fullName" class="form-label">Full Name</label>
-                        <input type="text" class="form-control" id="fullName" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email Address</label>
-                        <input type="email" class="form-control" id="email" required>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <label for="password" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="password" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label for="confirmPassword" class="form-label">Confirm Password</label>
-                            <input type="password" class="form-control" id="confirmPassword" required>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">Register</button>
-                `;
-                toggleAuth.textContent = 'Login here';
-            }
-        }
-
-        // Handle auth form submission
-        function handleAuthSubmit() {
-            if (authTitle.textContent === 'Create Account') {
-                // Registration
-                const fullName = document.getElementById('fullName').value;
-                const email = document.getElementById('email').value;
-                const password = document.getElementById('password').value;
-                const confirmPassword = document.getElementById('confirmPassword').value;
-                
-                if (password !== confirmPassword) {
-                    showNotification('Passwords do not match!', 'danger');
-            return;
-        }
-
-                showNotification(`Account created successfully for ${fullName}!`, 'success');
-                toggleAuthForm(); // Switch to login
-            } else {
-                // Login
-                const email = document.getElementById('loginEmail').value;
-                const password = document.getElementById('loginPassword').value;
-                
-                showNotification(`Logged in successfully as ${email}!`, 'success');
-                showPage('home'); // Redirect to home
-                
-                // Update nav to show home as active
-                setActiveNav(document.querySelector('[data-page="home"]'));
-            }
-        }
-
-        // Add product to cart
-        function addToCart(productId) {
-            const product = products.find(p => p.id === productId);
-            
-            if (!product) return;
-            
-            // Check if product is already in cart
-            const existingItem = cart.find(item => item.id === productId);
-            
-            if (existingItem) {
-                existingItem.quantity += 1;
-            } else {
-                cart.push({
-                    id: product.id,
-                    name: product.name,
-                    price: product.price,
-                    image: product.image,
-                    quantity: 1
-                });
-            }
-            
-            updateCartCount();
-            updateCartDisplay();
-            
-            // Show feedback
-            showNotification(`${product.name} added to cart!`, 'success');
-        }
-
-        // Remove product from cart
-        function removeFromCart(productId) {
-            cart = cart.filter(item => item.id !== productId);
-            updateCartCount();
-            updateCartDisplay();
-            showNotification('Item removed from cart', 'info');
-        }
-
-        // Update cart count in header
-        function updateCartCount() {
-            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
-            cartCount.textContent = totalItems;
-        }
-
-        // Update cart display in sidebar
-        function updateCartDisplay() {
-            cartItemsContainer.innerHTML = '';
-            
-            if (cart.length === 0) {
-                cartItemsContainer.innerHTML = `
-                    <div class="cart-empty">
-                        <i class="bi bi-cart3" style="font-size: 3rem;"></i>
-                        <p class="mt-3">Your cart is empty</p>
-                    </div>
-                `;
-                cartTotal.textContent = '0.00';
-                return;
-            }
-            
-            let total = 0;
-            
-            cart.forEach(item => {
-                const itemTotal = item.price * item.quantity;
-                total += itemTotal;
-                
-                const cartItem = document.createElement('div');
-                cartItem.className = 'cart-item';
-                cartItem.innerHTML = `
-                    <div class="cart-item-image">
-                        <img src="${item.image}" alt="${item.name}" class="img-fluid">
-                    </div>
-                    <div class="cart-item-details flex-grow-1">
-                        <div class="cart-item-title">${item.name}</div>
-                        <div class="cart-item-price">&#8369;${item.price.toFixed(2)} Ã— ${item.quantity}</div>
-                    </div>
-                    <button class="btn btn-link text-danger p-0 remove-item" data-id="${item.id}">
-                        <i class="bi bi-trash"></i>
-                    </button>
-                `;
-                
-                cartItemsContainer.appendChild(cartItem);
-            });
-            
-            cartTotal.textContent = `&#8369;${total.toFixed(2)}`;
-        }
-
-        // Show notification
-        function showNotification(message, type = 'success') {
-            // Remove existing notifications
-            document.querySelectorAll('.notification').forEach(el => el.remove());
-            
-            // Create notification element
-            const notification = document.createElement('div');
-            notification.className = 'notification';
-            notification.textContent = message;
-            
-            // Set color based on type
-            if (type === 'success') {
-                notification.style.backgroundColor = 'var(--primary-green)';
-            } else if (type === 'danger') {
-                notification.style.backgroundColor = 'var(--primary-red)';
-            } else {
-                notification.style.backgroundColor = 'var(--primary-gold)';
-                notification.style.color = 'var(--text-dark)';
-            }
-            
-            document.body.appendChild(notification);
-            
-            // Remove notification after 3 seconds
-            setTimeout(() => {
-                notification.style.animation = 'slideOut 0.3s ease';
-                setTimeout(() => {
-                    if (notification.parentNode) {
-                        document.body.removeChild(notification);
-                    }
-                }, 300);
-            }, 3000);
-        }
-    
-
+/* Forms */
+function check(f) {
+  $$('.err', f).forEach(x => x.remove()); let ok = true;
+  $$('[required]', f).forEach(i => { const v = i.value.trim(), m = !v ? 'Please fill this in' : i.type === 'email' && !/^\S+@\S+\.\S+$/.test(v) ? 'Check the email address' : i.type === 'tel' && !/^(09|\+?639)\d{9}$/.test(v.replace(/[\s-]/g, '')) ? 'Use a number like 0917 123 4567' : ''; i.setAttribute('aria-invalid', !!m); if (m) { (f.id === 'news' ? i.parentElement : i).insertAdjacentHTML('afterend', `<span class="err">${m}</span>`); if (ok) i.focus(); ok = false; } }); return ok;
+}
+document.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target; if (!check(f)) return; const v = n => f.elements[n].value.trim();
+  if (f.id === 'news') { f.reset(); $('[role=status]', f).textContent = 'Thanks! This is a demo, so your email was not stored.'; }
+  else if (f.dataset.form === 'contact') { f.reset(); toast('Thanks! This is a demo, so nothing was sent.'); }
+  else { user = { name: v('name'), email: v('email') }; save('user', user);
+    if (f.dataset.form === 'order') { orders.unshift({ no: 'CD' + String(Date.now()).slice(-6), name: user.name.split(' ')[0], pay: v('pay'), total: sub() + fee(), items: cart, at: Date.now() }); save('orders', orders); cart = []; sync(); location.hash = '#/thanks'; } else route(true); }
+});
+const menu = o => { $('#nav').classList.toggle('open', o); $('#burger').setAttribute('aria-expanded', o); };
+$('#burger').onclick = () => menu(!$('#nav').classList.contains('open'));
+addEventListener('hashchange', () => route(true)); sync(); route();

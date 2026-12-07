@@ -1,290 +1,36 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Christmas Decor Store | Festive Decorations & Ornaments</title>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Decor Store</title>
+<meta name="description" content="Ornaments, lights, trees and wreaths for a Filipino Christmas that starts early and ends late.">
+<meta name="theme-color" content="#7a0f2b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%237a0f2b'/><path d='M16 4l3.200 8.200 8.800.500-6.800 5.600 2.200 8.500L16 22l-7.400 4.800 2.200-8.500L4 12.700l8.800-.500z' fill='%23ffd2d6'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Yeseva+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-    
 </head>
 <body>
-    <!-- Main Navigation Bar -->
-    <nav class="navbar navbar-expand-lg main-navbar fixed-top">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="#" data-page="home">
-                <i class="bi bi-tree-fill logo-icon"></i>
-                <h1>Christmas Decor Store</h1>
-            </a>
-            <div class="d-none d-lg-flex nav-center gap-3 ms-4">
-                <a class="nav-link" href="#" data-page="shop" data-category="all">All Products</a>
-                <a class="nav-link text-warning" href="#" data-page="shop" data-category="sale">Sale</a>
-                <a class="nav-link" href="#" data-page="shop" data-category="ornaments">Ornaments</a>
-                <a class="nav-link" href="#" data-page="shop" data-category="wreaths">Wreaths</a>
-                <a class="nav-link" href="#" data-page="shop" data-category="trees">Trees</a>
-                <a class="nav-link" href="#" data-page="shop" data-category="lights">Lights</a>
-            </div>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="mainNavbar">
-                <ul class="navbar-nav ms-lg-auto">
-                    <!-- Category dropdowns removed -->
-                    <!-- Brands dropdown removed -->
-                </ul>
-                <div class="header-actions ms-3 d-flex align-items-center">
-                    <div class="position-relative me-3">
-                        <button class="btn p-0" id="cartIcon">
-                            <i class="bi bi-cart3"></i>
-                            <span class="cart-count position-absolute" id="cartCount">0</span>
-                        </button>
-                    </div>
-                    <button class="btn p-0" id="userIcon">
-                        <i class="bi bi-person-circle"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home-hero">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 mx-auto">
-                    <h2>Make Your Holidays Magical</h2>
-                    <p class="lead mb-4">Discover our exclusive collection of Christmas decorations, ornaments, and lights to create the perfect festive atmosphere in your home.</p>
-                    <a href="#" class="btn btn-primary btn-lg" data-page="shop">Shop Now</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Main Content -->
-    <main class="container">
-        <!-- Home Page Content -->
-        <div class="page-content active" id="home-page">
-            <!-- Featured Products -->
-            <h2 class="section-title">Featured Products</h2>
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4" id="featured-products">
-                <!-- Featured products will be loaded here -->
-            </div>
-
-            <!-- About Section -->
-            <section id="about-section" class="my-5">
-                <h2 class="section-title">About Us</h2>
-                <div class="row align-items-center g-4">
-                    <div class="col-lg-6">
-                        <p>Founded in 2010, Christmas Decor Store is a family-run shop committed to bringing festive warmth to homes with carefully curated decorations, handcrafted ornaments, and premium holiday essentials.</p>
-                        <p>We source from artisans and trusted makers, focusing on quality, durability, and timeless designs that become part of your family traditions year after year.</p>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="about-image">
-                            <img src="https://raw.githubusercontent.com/23-49809/e-commerce/refs/heads/main/about%20us.jpg">
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- About Page Content -->
-        <div class="page-content" id="about-page">
-            <div class="row mb-5">
-                <div class="col-lg-6 mb-4 mb-lg-0">
-                    <div class="about-image">
-                        <img src="https://raw.githubusercontent.com/23-49809/e-commerce/refs/heads/main/about%20us.jpg" alt="Christmas Store" class="img-fluid">
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <h2>Our Story</h2>
-                    <p class="mb-3">Welcome to Christmas Decor Store, your one-stop shop for all things Christmas! Founded in 2010, we've been helping families create magical holiday memories for over a decade.</p>
-                    <p class="mb-3">What started as a small family business selling handmade ornaments has grown into a premier destination for high-quality Christmas decorations from around the world.</p>
-                    <p class="mb-3">Our mission is simple: to spread the joy and magic of Christmas by offering beautiful, durable, and unique decorations that will become cherished family heirlooms for years to come.</p>
-                    <p>Every item in our store is carefully selected for its quality, craftsmanship, and ability to bring that special holiday spirit into your home.</p>
-                </div>
-            </div>
-            
-            <h2 class="section-title">Why Choose Us</h2>
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
-                    <div class="feature-item">
-                        <i class="bi bi-star-fill feature-icon"></i>
-                        <h3>Premium Quality</h3>
-                        <p>All our products are made from high-quality materials designed to last for many holiday seasons.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="feature-item">
-                        <i class="bi bi-truck feature-icon"></i>
-                        <h3>Fast Shipping</h3>
-                        <p>We ensure your decorations arrive in time for the holidays with our reliable shipping services.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="feature-item">
-                        <i class="bi bi-heart-fill feature-icon"></i>
-                        <h3>Handcrafted Items</h3>
-                        <p>Many of our ornaments and decorations are handcrafted by skilled artisans from around the world.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="feature-item">
-                        <i class="bi bi-headset feature-icon"></i>
-                        <h3>Excellent Support</h3>
-                        <p>Our customer service team is here to help you with any questions before, during, and after your purchase.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Registration/Login Page -->
-        <div class="page-content" id="register-page">
-            <div class="auth-container">
-                <h2 id="auth-title">Create Account</h2>
-                <form id="auth-form">
-                    <div class="mb-3">
-                        <label for="fullName" class="form-label">Full Name</label>
-                        <input type="text" class="form-control" id="fullName" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email Address</label>
-                        <input type="email" class="form-control" id="email" required>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <label for="password" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="password" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label for="confirmPassword" class="form-label">Confirm Password</label>
-                            <input type="password" class="form-control" id="confirmPassword" required>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">Register</button>
-                </form>
-                <div class="text-center mt-3">
-                    <p>Already have an account? <a href="#" id="toggleAuth">Login here</a></p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Shop Page -->
-        <div class="page-content" id="shop-page">
-            <h2 class="section-title">Christmas Decorations</h2>
-            
-            <!-- Products Grid -->
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4" id="shop-products">
-                <!-- Products will be loaded here -->
-            </div>
-            
-            <!-- Pagination -->
-            <nav aria-label="Product pagination" class="mt-5">
-                <ul class="pagination justify-content-center" id="pagination">
-                    <!-- Pagination will be generated here -->
-                </ul>
-            </nav>
-        </div>
-
-        <!-- Contact Page -->
-        <div class="page-content" id="contact-page">
-            <div class="row">
-                <div class="col-lg-6 mb-4 mb-lg-0">
-                    <h2>Get In Touch</h2>
-                    <p class="mb-4">We'd love to hear from you! Whether you have questions about our products, need assistance with an order, or just want to share your holiday decorating ideas, our team is here to help.</p>
-                    
-                    <div class="mb-4">
-                        <h4>Contact Information</h4>
-                        <p><i class="bi bi-geo-alt-fill text-danger me-2"></i> 123 Holiday Lane, North Pole, NP 12345</p>
-                        <p><i class="bi bi-telephone-fill text-danger me-2"></i> (555) 123-4567</p>
-                        <p><i class="bi bi-envelope-fill text-danger me-2"></i> info@christmasdecorstore.com</p>
-                    </div>
-                    
-                    <div>
-                        <h4>Store Hours</h4>
-                        <p>Monday - Friday: 9:00 AM - 8:00 PM</p>
-                        <p>Saturday: 10:00 AM - 6:00 PM</p>
-                        <p>Sunday: 11:00 AM - 5:00 PM</p>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="about-image">
-                        <img src="https://raw.githubusercontent.com/23-49809/e-commerce/refs/heads/main/about%20us.jpg" alt="Christmas Store Interior" class="img-fluid">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- Cart Sidebar -->
-    <div class="cart-sidebar" id="cartSidebar">
-        <div class="cart-header">
-            <h3>Your Cart</h3>
-            <button class="btn p-0" id="closeCart">
-                <i class="bi bi-x-lg"></i>
-            </button>
-        </div>
-        <div class="cart-items" id="cartItems">
-            <!-- Cart items will be loaded here -->
-        </div>
-        <div class="cart-total">
-            <span>Total:</span>
-            <span id="cartTotal">&#8369;0.00</span>
-        </div>
-        <button class="btn btn-primary w-100 mt-3" id="checkoutBtn">Proceed to Checkout</button>
-    </div>
-
-    <!-- Overlay -->
-    <div class="overlay" id="overlay"></div>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="row g-4 align-items-start">
-                <div class="col-md-12 col-lg-4">
-                    <h3>Christmas Decor Store</h3>
-                    <p class="mt-3">Bringing the magic of Christmas to your home since 2010. We offer premium quality decorations to make your holidays unforgettable.</p>
-                    <div class="social-icons">
-                        <a href="https://www.facebook.com/" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
-                        <a href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
-                        <a href="https://ph.pinterest.com/" target="_blank" rel="noopener"><i class="bi bi-pinterest"></i></a>
-                        <a href="https://github.com/23-49809" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4 text-center">
-                    <h3>Customer Service</h3>
-                    <ul class="footer-links d-inline-block text-start">
-                        <li><a href="#">Shipping Policy</a></li>
-                        <li><a href="#">Returns & Exchanges</a></li>
-                        <li><a href="#">FAQ</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-6 col-lg-4 text-lg-end">
-                    <h3>Newsletter</h3>
-                    <p class="mt-3">Subscribe to get special offers, free giveaways, and holiday decorating tips!</p>
-                    <form id="newsletterForm" class="mt-3">
-                        <div class="mb-3">
-                            <input type="email" class="form-control" placeholder="Your email address" required>
-                        </div>
-                        <button type="submit" class="btn btn-primary w-100">Subscribe</button>
-                    </form>
-                </div>
-            </div>
-            <div class="copyright mt-4">
-                <p>&copy; 2023 Christmas Decor Store. All rights reserved. | Designed with <i class="bi bi-heart-fill text-danger"></i> for the holiday season</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Bootstrap JS Bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="script.js"></script>
-
+<a class="skip" href="#view">Skip to content</a>
+<p class="strip" id="strip"></p>
+<header class="bar">
+  <button class="ico burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+  <a class="logo" href="#/">Christmas Decor Store</a>
+  <nav id="nav" aria-label="Main"><a href="#/shop/ornaments">Ornaments</a><a href="#/shop/lights">Lights</a><a href="#/shop/trees">Trees</a><a href="#/shop/wreaths">Wreaths</a><a href="#/shop/sale">Sale</a><a href="#/about">About</a></nav>
+  <div class="icons"><a class="ico" href="#/account" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/></svg></a>
+  <a class="ico" href="#/shop/saved" aria-label="Saved items"><svg viewBox="0 0 24 24"><path d="M12 20S3.500 15 3.500 9A4.600 4.600 0 0 1 12 6.600 4.600 4.600 0 0 1 20.500 9C20.500 15 12 20 12 20z"/></svg></a>
+  <button class="ico" id="cartBtn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8.500 8V7a3.500 3.500 0 0 1 7 0v1"/></svg><b id="count" hidden>0</b></button></div>
+</header>
+<main id="view" tabindex="-1"></main>
+<footer><div class="fgrid">
+  <div><p class="logo">Christmas Decor Store</p><p>A demo shop by <a href="https://jyeanamauhay.github.io/">Jyeana Mauhay</a>. Orders stay in your browser and nothing is charged.</p></div>
+  <nav aria-label="Help"><a href="#/help">Shipping and returns</a><a href="#/contact">Contact</a><a href="#/about">About</a><a href="https://github.com/jyeanamauhay/e-commerce" target="_blank" rel="noopener">Source on GitHub</a></nav>
+  <form id="news" novalidate><label for="nm">Decorating ideas by email</label><div><input id="nm" type="email" placeholder="you@email.com" required><button>Sign up</button></div><p role="status"></p></form>
+</div></footer>
+<dialog id="cart" class="cart" aria-label="Cart"></dialog>
+<dialog id="quick" class="quick" aria-label="Product"></dialog>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
 </body>
 </html>
-
